@@ -1,0 +1,222 @@
+<main class="workspace">
+  <aside class="workspace-sidebar" aria-label="Owner sections">
+    <div class="workspace-identity">
+      <span class="workspace-title">Your portfolio</span>
+      <small>{{ store.properties().length }} homes · {{ islandCount() }} islands</small>
+    </div>
+    @for (t of tabs; track t.name) {
+      <button
+        [class.selected]="tab() === t.name"
+        [attr.aria-current]="tab() === t.name ? 'page' : null"
+        (click)="tab.set(t.name)"
+      >
+        <ro-icon [name]="t.icon" [size]="18" />{{ t.name }}
+      </button>
+    }
+    @if (signedIn()) {
+      <div class="sidebar-bottom">
+        <button class="sidebar-signout" (click)="signOut()">
+          <ro-icon name="ArrowLeft" [size]="16" />Sign out
+        </button>
+      </div>
+    }
+  </aside>
+  <section class="workspace-main">
+    <div class="workspace-heading">
+      <div>
+        <h1>{{ tab() }}</h1>
+        @if (signedIn()) {
+          <p class="workspace-sub">
+            @switch (tab()) {
+              @case ('Overview') {
+                {{ greeting() }}. Here’s how your homes are doing.
+              }
+              @case ('Reservations') {
+                {{ reservations().length }}
+                {{ reservations().length === 1 ? 'stay' : 'stays' }} booked across your homes.
+              }
+              @default {
+                {{ store.properties().length }} homes on {{ islandCount() }} islands.
+              }
+            }
+          </p>
+        }
+      </div>
+      @if (signedIn() && reservations().length) {
+        <button class="outline" (click)="exportReport()">
+          <ro-icon name="Download" [size]="16" />Export CSV
+        </button>
+      }
+    </div>
+
+    @if (!signedIn()) {
+      <div class="access-panel" roReveal="zoom">
+        <ro-icon name="Building2" [size]="30" />
+        <h2>Owner sign in</h2>
+        <p>Reservations and revenue for your homes.</p>
+        <label class="form-field"
+          ><span>Owner access code</span
+          ><input type="password" [(ngModel)]="accessCode" autocomplete="off"
+        /></label>
+        <button class="primary" (click)="login()">Enter owner portal</button>
+      </div>
+    } @else if (state() === 'loading' || state() === 'idle') {
+      <div class="skeleton-dashboard" role="status" aria-label="Loading reservations">
+        <div class="stat-grid">
+          @for (i of [0, 1, 2, 3]; track i) {
+            <div class="skeleton skeleton-stat"></div>
+          }
+        </div>
+        <div class="skeleton skeleton-panel"></div>
+      </div>
+    } @else if (state() === 'error') {
+      <div class="workspace-status" role="alert">
+        Reservations couldn’t be loaded.
+        <button class="text-link" (click)="load()">Try again</button>
+      </div>
+    } @else {
+      @if (tab() === 'Overview') {
+        <div class="stat-grid">
+          <div class="stat" roReveal [revealDelay]="0">
+            <span><ro-icon name="Activity" [size]="16" />Booked revenue</span
+            ><strong>{{ revenue() | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+            <small>from {{ reservations().length }} reservations</small>
+          </div>
+          <div class="stat" roReveal [revealDelay]="90">
+            <span><ro-icon name="CalendarDays" [size]="16" />Nights booked</span
+            ><strong>{{ nights() | number }}</strong>
+            <small>across {{ bookedHomes() }} of {{ store.properties().length }} homes</small>
+          </div>
+          <div class="stat" roReveal [revealDelay]="180">
+            <span><ro-icon name="Sparkles" [size]="16" />Average nightly rate</span
+            ><strong>{{ averageRate() | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+            <small>per booked night</small>
+          </div>
+          <div class="stat" roReveal [revealDelay]="270">
+            <span><ro-icon name="Users" [size]="16" />Upcoming & current</span
+            ><strong>{{ upcoming() }}</strong>
+            <small>arriving or in residence</small>
+          </div>
+        </div>
+        @if (!reservations().length) {
+          <div class="empty-panel welcome-panel" roReveal>
+            <ro-icon name="CalendarDays" [size]="28" />
+            <h2>Your calendar’s wide open</h2>
+            <p>
+              When a guest books one of your homes, the dates, the party and the revenue land here.
+            </p>
+            <button class="outline" (click)="tab.set('Homes')">See your homes</button>
+          </div>
+          <section class="home-strip" aria-label="Your homes">
+            @for (h of byHome(); track h.property.id) {
+              <a [routerLink]="['/property', h.property.id]" roReveal [revealDelay]="$index * 70"
+                ><img [src]="h.property.image" alt="" loading="lazy" /><span
+                  ><strong>{{ h.property.name }}</strong
+                  ><small
+                    >{{ h.property.island }} ·
+                    {{ h.property.price | currency: 'USD' : 'symbol' : '1.0-0' }}/night</small
+                  ></span
+                ></a
+              >
+            }
+          </section>
+        } @else {
+          <div class="dashboard-row">
+            <section class="panel chart-panel" roReveal>
+              <h3>Revenue by check-in month</h3>
+              <div #chart class="revenue-chart" role="img" [attr.aria-label]="chartLabel()"></div>
+            </section>
+            <section class="panel home-breakdown" roReveal [revealDelay]="120">
+              <h3>By home</h3>
+              <ul>
+                @for (h of byHome(); track h.property.id) {
+                  <li>
+                    <span class="home-row"
+                      ><span>{{ h.property.name }}</span
+                      ><strong>{{ h.revenue | currency: 'USD' : 'symbol' : '1.0-0' }}</strong></span
+                    >
+                    <span class="bar"
+                      ><i [style.width.%]="(h.revenue / topRevenue()) * 100"></i
+                    ></span>
+                    <small>{{ h.stays }} stays · {{ h.nights }} nights</small>
+                  </li>
+                }
+              </ul>
+            </section>
+          </div>
+        }
+      }
+
+      @if (tab() !== 'Homes' && reservations().length) {
+        <section class="panel reservations-panel" roReveal>
+          <div class="panel-heading">
+            <h3>{{ tab() === 'Reservations' ? 'All reservations' : 'Latest reservations' }}</h3>
+            @if (tab() === 'Overview' && reservations().length > 5) {
+              <button class="text-link" (click)="tab.set('Reservations')">
+                View all <ro-icon name="ArrowRight" [size]="16" />
+              </button>
+            }
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Reservations table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Reservation</th>
+                  <th scope="col">Home</th>
+                  <th scope="col">Dates</th>
+                  <th scope="col">Guests</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (
+                  r of tab() === 'Reservations' ? reservations() : reservations().slice(0, 5);
+                  track r.id
+                ) {
+                  <tr>
+                    <td class="mono">{{ r.id }}</td>
+                    <td>{{ r.property }}</td>
+                    <td>{{ r.checkIn }} → {{ r.checkOut }}</td>
+                    <td>{{ r.guests }}</td>
+                    <td>{{ r.total | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+                    <td>
+                      <span class="status-badge" [attr.data-status]="r.status">{{ r.status }}</span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      } @else if (tab() === 'Reservations') {
+        <div class="empty-panel welcome-panel" roReveal>
+          <ro-icon name="CalendarDays" [size]="28" />
+          <h2>No stays booked yet</h2>
+          <p>Confirmed bookings show up here with dates, guests and totals.</p>
+        </div>
+      }
+
+      @if (tab() === 'Homes') {
+        <div class="owner-property-grid">
+          @for (h of byHome(); track h.property.id) {
+            <article class="panel" roReveal>
+              <img [src]="h.property.image" [alt]="h.property.name" loading="lazy" />
+              <div>
+                <h3>{{ h.property.name }}</h3>
+                <p>
+                  {{ h.property.location }} ·
+                  {{ h.property.price | currency: 'USD' : 'symbol' : '1.0-0' }} / night
+                </p>
+                <p>{{ h.stays }} stays · {{ h.revenue | currency: 'USD' : 'symbol' : '1.0-0' }}</p>
+                <a [routerLink]="['/property', h.property.id]" class="text-link"
+                  >View listing <ro-icon name="ArrowUpRight" [size]="16"
+                /></a>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    }
+  </section>
+</main>

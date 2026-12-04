@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "types": ["node"],
+    "noEmit": false
+  },
+  "files": [
+    "apps/resortos/src/main.ts",
+    "apps/resortos/src/main.server.ts",
+    "apps/resortos/src/server.ts"
+  ],
+  "include": ["apps/resortos/src/**/*.d.ts", "libs/**/*.ts"]
+}

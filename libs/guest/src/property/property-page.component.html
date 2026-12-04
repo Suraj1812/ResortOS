@@ -1,0 +1,327 @@
+<main class="detail-page">
+  @if (property; as p) {
+    <nav class="detail-crumbs" aria-label="Breadcrumb">
+      <a routerLink="/"><ro-icon name="ArrowLeft" [size]="16" />All stays</a>
+      <span aria-hidden="true">/</span><span>{{ p.island }}</span>
+    </nav>
+    <div class="detail-gallery" [class.single]="photos().length < 3">
+      <button class="gallery-main" (click)="openGallery(0)" aria-label="Open property gallery">
+        <img [src]="p.image" [alt]="p.name" fetchpriority="high" />
+      </button>
+      @for (src of photos().slice(1, 3); track src; let i = $index) {
+        <button
+          class="gallery-side"
+          (click)="openGallery(i + 1)"
+          [attr.aria-label]="'Open photo ' + (i + 2) + ' of ' + photos().length"
+        >
+          <img [src]="src" alt="" loading="lazy" />
+        </button>
+      }
+      <button class="gallery-button" (click)="openGallery(0)">
+        <ro-icon name="Grid2X2" [size]="16" />All {{ photos().length }} photos
+      </button>
+    </div>
+
+    <div class="detail-title" roReveal>
+      <div>
+        <span class="detail-location"><ro-icon name="MapPin" [size]="15" />{{ p.location }}</span>
+        <h1>{{ p.name }}</h1>
+        <ul class="detail-facts">
+          <li><ro-icon name="Users" [size]="17" />{{ p.guests }} guests</li>
+          <li><ro-icon name="BedDouble" [size]="17" />{{ p.bedrooms }} bedrooms</li>
+          <li><ro-icon name="Bath" [size]="17" />{{ p.bathrooms }} baths</li>
+        </ul>
+      </div>
+      <div class="detail-actions">
+        <button class="outline" (click)="share()">
+          <ro-icon name="Share2" [size]="17" />Share
+        </button>
+        <button
+          class="outline"
+          [class.is-saved]="store.favorites().includes(p.id)"
+          [attr.aria-pressed]="store.favorites().includes(p.id)"
+          (click)="store.toggleFavorite(p.id)"
+        >
+          <ro-icon name="Heart" [size]="17" />{{
+            store.favorites().includes(p.id) ? 'Saved' : 'Save'
+          }}
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-columns">
+      <div class="detail-body">
+        @if (highlights().length) {
+          <ul class="detail-highlights" roReveal>
+            @for (h of highlights(); track h.title) {
+              <li>
+                <ro-icon [name]="h.icon" [size]="22" /><span
+                  ><strong>{{ h.title }}</strong
+                  ><small>{{ h.line }}</small></span
+                >
+              </li>
+            }
+          </ul>
+        }
+
+        <section class="detail-section" roReveal>
+          <h2>About this home</h2>
+          <p class="description">{{ p.description }}</p>
+        </section>
+
+        <section class="detail-section" roReveal>
+          <h2>What’s here</h2>
+          <ul class="amenities">
+            @for (a of amenityList(); track a.name) {
+              <li><ro-icon [name]="a.icon" [size]="20" />{{ a.name }}</li>
+            }
+          </ul>
+        </section>
+
+        <section class="detail-section" roReveal>
+          <div class="section-row">
+            <h2>Availability</h2>
+            <div class="calendar-nav">
+              <button class="icon-button" (click)="shiftMonth(-1)" aria-label="Previous month">
+                <ro-icon name="ChevronLeft" [size]="18" /></button
+              ><strong>{{ calendarTitle() }}</strong
+              ><button class="icon-button" (click)="shiftMonth(1)" aria-label="Next month">
+                <ro-icon name="ChevronRight" [size]="18" />
+              </button>
+            </div>
+          </div>
+          <div
+            class="availability-calendar"
+            [class.is-loading]="availabilityLoading()"
+            [attr.aria-busy]="availabilityLoading()"
+          >
+            <div class="calendar-days">
+              @for (day of ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']; track day) {
+                <span>{{ day }}</span>
+              }
+              @for (day of calendarDays(); track $index) {
+                @if (day.date) {
+                  <button
+                    [disabled]="day.unavailable"
+                    [class.chosen]="day.date === start() || day.date === end()"
+                    [class.in-range]="start() && end() && day.date > start() && day.date < end()"
+                    (click)="selectDate(day.date)"
+                    [attr.aria-label]="day.date + (day.unavailable ? ' unavailable' : ' available')"
+                  >
+                    {{ day.day }}
+                  </button>
+                } @else {
+                  <span></span>
+                }
+              }
+            </div>
+            <p class="calendar-hint">
+              @if (availabilityLoading()) {
+                <span class="spinner" aria-hidden="true"></span> Checking live availability…
+              } @else if (!start()) {
+                Pick a check-in day.
+              } @else if (!end()) {
+                Now pick your check-out day.
+              } @else {
+                {{ estimate()?.nights }} nights selected.
+                <button class="text-link" (click)="start.set(''); end.set('')">Clear dates</button>
+              }
+            </p>
+          </div>
+        </section>
+
+        <section class="detail-section" roReveal>
+          <h2>Where you’ll be</h2>
+          <p class="description">{{ p.location }}</p>
+          <div class="detail-map">
+            @defer (on viewport) {
+              <ro-property-map [properties]="[p]" [focus]="p" />
+            } @placeholder {
+              <div class="skeleton detail-map-placeholder"></div>
+            }
+          </div>
+        </section>
+
+        <section class="detail-section" roReveal>
+          <h2>Good to know</h2>
+          <ul class="house-rules">
+            <li><strong>Check-in</strong><span>After 4:00 PM</span></li>
+            <li><strong>Check-out</strong><span>Before 11:00 AM</span></li>
+            <li><strong>House</strong><span>No smoking or parties</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="booking-panel" id="booking" roReveal [revealDelay]="150">
+        <div class="booking-price">
+          <strong>{{ p.price | currency: 'USD' : 'symbol' : '1.0-0' }}</strong> night
+        </div>
+        <div class="booking-dates">
+          <label
+            >Check in<input
+              aria-label="Booking check in"
+              type="date"
+              [min]="today"
+              [ngModel]="start()"
+              (ngModelChange)="start.set($event)" /></label
+          ><label
+            >Check out<input
+              aria-label="Booking check out"
+              type="date"
+              [min]="start() || today"
+              [ngModel]="end()"
+              (ngModelChange)="end.set($event)" /></label
+          ><label class="booking-guests"
+            >Guests<select [(ngModel)]="guestCount">
+              @for (n of guestOptions; track n) {
+                <option [value]="n">{{ n }} guest{{ n > 1 ? 's' : '' }}</option>
+              }
+            </select></label
+          >
+        </div>
+        @if (estimate(); as q) {
+          <div class="price-lines">
+            <div class="price-line">
+              <span
+                >{{ p.price | currency: 'USD' : 'symbol' : '1.0-0' }} × {{ q.nights }} nights</span
+              ><span>{{ q.subtotal | currency }}</span>
+            </div>
+            <div class="price-line">
+              <span>Cleaning fee</span><span>{{ q.cleaning | currency }}</span>
+            </div>
+            <div class="price-line">
+              <span>Taxes (14.96%)</span><span>{{ q.taxes | currency }}</span>
+            </div>
+            <div class="price-line total">
+              <strong>Total</strong><strong>{{ q.total | currency }}</strong>
+            </div>
+          </div>
+        } @else {
+          <p class="booking-hint">Add your dates to see the full price.</p>
+        }
+        <button class="primary full" (click)="reserve()">
+          Reserve your stay <ro-icon name="ArrowUpRight" [size]="18" />
+        </button>
+        <p class="fine centered">You won’t be charged today</p>
+        @if (error()) {
+          <p role="alert" class="error">{{ error() }}</p>
+        }
+      </aside>
+    </div>
+
+    <div class="mobile-book-bar">
+      <span
+        ><strong>{{ p.price | currency: 'USD' : 'symbol' : '1.0-0' }}</strong> night
+        @if (estimate(); as q) {
+          <small>{{ q.total | currency: 'USD' : 'symbol' : '1.0-0' }} total</small>
+        }
+      </span>
+      <button class="primary" (click)="goToBooking()">
+        {{ estimate() ? 'Review & reserve' : 'Choose dates' }}
+      </button>
+    </div>
+
+    @if (moreHomes().length) {
+      <section class="more-homes" aria-labelledby="more-homes-title">
+        <h2 id="more-homes-title" roReveal>
+          More homes {{ moreHomes()[0].island === p.island ? 'on ' + p.island : 'in Hawaiʻi' }}
+        </h2>
+        <div class="property-grid">
+          @for (h of moreHomes(); track h.id) {
+            <ro-property-card roReveal [revealDelay]="$index * 100" [property]="h" />
+          }
+        </div>
+      </section>
+    }
+  } @else {
+    <div class="not-found">
+      <h1>We couldn’t find that home</h1>
+      <p>It may have been renamed or removed.</p>
+      <a class="primary" routerLink="/">See all homes</a>
+    </div>
+  }
+</main>
+@if (gallery() && property) {
+  <ro-dialog label="Property gallery" [fullscreen]="true" (dismiss)="gallery.set(false)"
+    ><div class="gallery-overlay">
+      <button class="close" aria-label="Close gallery" (click)="gallery.set(false)">
+        <ro-icon name="X" /></button
+      ><img
+        [src]="photos()[galleryIndex()]"
+        [alt]="property.name + ', photo ' + (galleryIndex() + 1)"
+      />
+      <div>
+        <button
+          class="outline"
+          (click)="galleryIndex.set((galleryIndex() + photos().length - 1) % photos().length)"
+          aria-label="Previous photo"
+        >
+          <ro-icon name="ChevronLeft" /></button
+        ><span>{{ galleryIndex() + 1 }} / {{ photos().length }}</span
+        ><button class="outline" (click)="openImmersive()">Immersive view</button
+        ><button
+          class="outline"
+          (click)="galleryIndex.set((galleryIndex() + 1) % photos().length)"
+          aria-label="Next photo"
+        >
+          <ro-icon name="ChevronRight" />
+        </button>
+      </div></div
+  ></ro-dialog>
+}
+@if (immersive()) {
+  <ro-dialog label="Immersive photo stage" [fullscreen]="true" (dismiss)="closeImmersive()"
+    ><div class="gallery-overlay">
+      <button class="close" (click)="closeImmersive()" aria-label="Close immersive view">
+        <ro-icon name="X" />
+      </button>
+      <div id="immersive-stage" class="immersive-stage"></div>
+      <p class="fine">Move your pointer to explore. Photo effect, not a 360° tour.</p>
+    </div></ro-dialog
+  >
+}
+@if (checkout()) {
+  <ro-dialog label="Complete reservation" (dismiss)="checkout.set(false)">
+    <section class="modal">
+      <button class="close" (click)="checkout.set(false)" aria-label="Close">
+        <ro-icon name="X" />
+      </button>
+      <h2>{{ confirmation() ? 'Reservation confirmed' : 'Complete reservation' }}</h2>
+      @if (confirmation()) {
+        <p class="confirmation-id">{{ confirmation() }}</p>
+        <p>Your reservation is saved. Nothing to pay today.</p>
+        <button class="primary full" (click)="checkout.set(false)">Done</button>
+      } @else {
+        <form (ngSubmit)="confirm()">
+          <label class="form-field"
+            >Full name<input
+              required
+              minlength="2"
+              [(ngModel)]="name"
+              name="name"
+              autocomplete="name" /></label
+          ><label class="form-field"
+            >Email address<input
+              required
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              autocomplete="email"
+          /></label>
+          <p>{{ start() }} — {{ end() }} · {{ guestCount }} guests</p>
+          <p class="fine">No payment needed to hold these dates.</p>
+          <button class="primary full" [disabled]="busy()">
+            @if (busy()) {
+              <span class="spinner" aria-hidden="true"></span>Saving your reservation…
+            } @else {
+              Confirm reservation
+            }
+          </button>
+          @if (error()) {
+            <p class="error" role="alert">{{ error() }}</p>
+          }
+        </form>
+      }
+    </section>
+  </ro-dialog>
+}

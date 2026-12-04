@@ -1,0 +1,7 @@
+{
+  "name": "owner",
+  "sourceRoot": "libs/owner/src",
+  "projectType": "library",
+  "tags": ["type:feature"],
+  "targets": {}
+}

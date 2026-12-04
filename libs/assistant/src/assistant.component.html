@@ -1,0 +1,164 @@
+<button class="assistant-launcher" (click)="open()" aria-label="Open ResortOS AI assistant">
+  <span class="brand-symbol" aria-hidden="true"></span><span>Your island concierge</span>
+</button>
+<dialog
+  #dialog
+  class="assistant-dialog"
+  data-lenis-prevent
+  aria-labelledby="assistant-title"
+  (click)="onBackdrop($event)"
+>
+  <section class="assistant-content">
+    <header class="assistant-head">
+      <span class="assistant-avatar" aria-hidden="true"><span class="brand-symbol"></span></span>
+      <div>
+        <h2 id="assistant-title">Ask ResortOS</h2>
+      </div>
+      <button class="close" (click)="close()" aria-label="Close assistant">
+        <ro-icon name="X" />
+      </button>
+    </header>
+
+    <div class="assistant-thread" #thread tabindex="-1" aria-live="polite">
+      @if (!turns().length && !busy()) {
+        <p class="assistant-greeting">
+          Aloha. Tell me who’s coming and what kind of days you want, and I’ll point you to the
+          right home.
+        </p>
+        <div class="assistant-suggestions" role="group" aria-label="Suggested questions">
+          @for (s of suggestions; track s) {
+            <button type="button" (click)="prompt = s">{{ s }}</button>
+          }
+        </div>
+      }
+      @for (turn of turns(); track $index) {
+        @if (turn.role === 'user') {
+          <p class="assistant-question">{{ turn.text }}</p>
+        } @else {
+          <div class="assistant-answer">
+            @for (b of turn.blocks; track $index) {
+              @switch (b.kind) {
+                @case ('heading') {
+                  <p class="answer-heading">
+                    @for (s of b.spans; track $index) {
+                      {{ s.text }}
+                    }
+                  </p>
+                }
+                @case ('list') {
+                  @if (b.ordered) {
+                    <ol>
+                      @for (item of b.items; track $index) {
+                        <li>
+                          @for (s of item; track $index) {
+                            @if (s.strong) {
+                              <strong>{{ s.text }}</strong>
+                            } @else {
+                              {{ s.text }}
+                            }
+                          }
+                        </li>
+                      }
+                    </ol>
+                  } @else {
+                    <ul>
+                      @for (item of b.items; track $index) {
+                        <li>
+                          @for (s of item; track $index) {
+                            @if (s.strong) {
+                              <strong>{{ s.text }}</strong>
+                            } @else {
+                              {{ s.text }}
+                            }
+                          }
+                        </li>
+                      }
+                    </ul>
+                  }
+                }
+                @default {
+                  <p>
+                    @for (s of b.spans; track $index) {
+                      @if (s.strong) {
+                        <strong>{{ s.text }}</strong>
+                      } @else {
+                        {{ s.text }}
+                      }
+                    }
+                  </p>
+                }
+              }
+            }
+            <details class="response-details">
+              <summary>{{ turn.answer.cached ? 'Cached response' : 'Live response' }}</summary>
+              <div>
+                {{ turn.answer.inputTokens }} input · {{ turn.answer.outputTokens }} output tokens ·
+                {{ turn.answer.costUsd | currency: 'USD' : 'symbol' : '1.4-4'
+                }}{{ turn.answer.cached ? ' original cost · no new generation' : '' }}
+              </div>
+            </details>
+          </div>
+        }
+      }
+      @if (busy()) {
+        <div class="assistant-typing" role="status" aria-label="Thinking">
+          <i></i><i></i><i></i>
+        </div>
+      }
+      @if (limitReached() && !busy()) {
+        <div class="assistant-notice" role="status">
+          <strong>You’ve reached {{ maxMessages }} messages in this chat.</strong>
+          <span>Refresh the page to start a new conversation.</span>
+        </div>
+      }
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+      @if (status(); as s) {
+        @if (!s.available) {
+          <div class="assistant-notice" role="status">
+            <strong>The concierge isn’t connected here.</strong>
+            <span>{{ s.note }}</span>
+          </div>
+        }
+      }
+    </div>
+
+    <form class="assistant-form" (ngSubmit)="ask()">
+      @if (store.role() !== 'guest') {
+        <label class="assistant-topic"
+          >Topic<select [(ngModel)]="mode" name="mode">
+            <option value="concierge">Guest Concierge</option>
+            <option value="revenue">Revenue Analyst</option>
+            @if (store.role() === 'admin') {
+              <option value="operations">Operations Copilot</option>
+              <option value="auditor">SEO / GEO Auditor</option>
+            }
+          </select></label
+        >
+      }
+      <div class="assistant-input">
+        <label class="visually-hidden" for="assistant-prompt">Your question</label>
+        <textarea
+          id="assistant-prompt"
+          required
+          minlength="3"
+          maxlength="1600"
+          name="prompt"
+          rows="2"
+          [(ngModel)]="prompt"
+          [disabled]="limitReached()"
+          (keydown.enter)="onEnter($any($event))"
+          placeholder="A quiet oceanfront home for six, with a private pool…"
+        ></textarea>
+        <button
+          class="assistant-send"
+          aria-label="Ask your assistant"
+          [disabled]="busy() || limitReached() || !status()?.available || prompt.trim().length < 3"
+        >
+          <ro-icon name="SendHorizontal" [size]="18" />
+        </button>
+      </div>
+    </form>
+  </section>
+</dialog>

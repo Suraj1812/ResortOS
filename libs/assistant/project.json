@@ -1,0 +1,7 @@
+{
+  "name": "assistant",
+  "sourceRoot": "libs/assistant/src",
+  "projectType": "library",
+  "tags": ["type:feature"],
+  "targets": {}
+}

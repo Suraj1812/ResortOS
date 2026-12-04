@@ -1,0 +1,11 @@
+{
+  "name": "api",
+  "sourceRoot": "apps/api",
+  "projectType": "application",
+  "tags": ["type:app"],
+  "targets": {
+    "typecheck": {
+      "command": "tsc -p tsconfig.api.json"
+    }
+  }
+}

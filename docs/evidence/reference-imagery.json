@@ -1,0 +1,22 @@
+{
+  "source": "simulated",
+  "method": "Built-in image_gen; generated demo imagery, not photographs of verified properties",
+  "assets": [
+    {
+      "path": "public/assets/stays/tropical-villa.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset type: website vacation villa card photograph, landscape 3:2. Primary request: match a luxury Hawaiian travel reference: low single-story Hawaiian villa with dark blue-grey pitched tile roof across upper midframe, warm timber veranda and stone pillars, tropical palms arching over it against clear bright blue sky, lush landscaping and a private pool below. Camera from garden looking toward villa, roof and palms dominate upper third. Warm natural afternoon sunlight. Premium editorial architectural photo, realistic not CGI. No text, no people, no badges, no watermark. This is illustrative demo imagery."
+    },
+    {
+      "path": "public/assets/stays/wooden-lanai.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset type: website vacation villa card photograph, landscape 3:2. Primary request: luxury Hawaiian villa open wooden lanai, as seen from inside a broad shaded terrace looking out toward lush palms and the ocean. Upper half dominated by honey-brown timber ceiling with exposed beams and a dark ceiling fan, vertical dark timber posts and glass doors to left, warm wicker lounge furniture, pale cushions, a dining table, blue ocean and tropical greenery visible beyond. Premium editorial architectural photograph, natural warm afternoon light, realistic not CGI. No text, no people, no badges, no watermark. Illustrative demo imagery."
+    },
+    {
+      "path": "public/assets/stays/palm-sunset.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset type: website vacation villa card photograph, landscape 3:2. Primary request: luxury Hawaiian tropical beach villa at soft sunset: upper third shows dark palm fronds arching from top left across a peach and blush pink sky, distant still blue ocean horizon, warm natural timber coastal villa roof at left, manicured lush green garden and pool terrace with relaxed cream loungers below, intimate serene high-end island escape. Premium editorial architectural photograph, warm pastel evening light, realistic not CGI. No text, no people, no badges, no watermark. Illustrative demo imagery."
+    },
+    {
+      "path": "public/assets/palm-shadow.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: transparent decorative shadow overlay for a luxury tropical hospitality website. Create only a very soft out-of-focus photographic shadow of palm fronds entering from the upper-left corner and arching diagonally down and right. Realistic long narrow leaflets, airy space between leaflets. Dark muted grey-green shadow, feathered blurred edges, maximum density near top left, fading to fully transparent toward bottom right. Transparent background, no solid backdrop, no text, no frame. Composition landscape 3:2. This is a shadow overlay, not a picture of an actual green palm leaf."
+    }
+  ]
+}

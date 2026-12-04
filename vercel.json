@@ -1,0 +1,70 @@
+{
+  "version": 2,
+  "framework": null,
+  "buildCommand": "pnpm build",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "outputDirectory": "dist/resortos/browser",
+  "functions": {
+    "api/ssr.mjs": {
+      "includeFiles": "{dist/resortos/server/**,docs/**}",
+      "maxDuration": 60
+    },
+    "api/router.mjs": {
+      "includeFiles": "dist/api/**",
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/router"
+    },
+    {
+      "source": "/",
+      "destination": "/api/ssr"
+    },
+    {
+      "source": "/docs/:path*",
+      "destination": "/api/ssr"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/ssr"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/ssr"
+    },
+    {
+      "source": "/((?!api/|.*\\.[a-zA-Z0-9]+$).*)",
+      "destination": "/api/ssr"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.basemaps.cartocdn.com https://basemaps.cartocdn.com; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ]
+}

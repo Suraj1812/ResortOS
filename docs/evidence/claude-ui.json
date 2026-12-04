@@ -1,0 +1,142 @@
+{
+  "verifiedAt": "2026-12-04T13:15:20.745Z",
+  "url": "https://resortos-omega.vercel.app",
+  "scope": "Deployed guest assistant interface only; no questions submitted or generations requested.",
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "statusAvailable": true,
+      "askEnabled": true,
+      "guestOptions": [
+        "Guest Concierge"
+      ],
+      "maxPromptLength": 1600,
+      "budgetShown": true,
+      "buttonClose": "passed",
+      "escapeClose": "passed",
+      "horizontalOverflow": false,
+      "geometry": {
+        "left": 975,
+        "right": 1415,
+        "top": 366.546875,
+        "bottom": 915,
+        "width": 440,
+        "viewportWidth": 1440,
+        "viewportHeight": 1000,
+        "documentWidth": 1440,
+        "dialogScrollWidth": 438,
+        "dialogClientWidth": 438
+      },
+      "pageErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-OV/l7JOaCNwErTJeHnGmUPQXMbbI2DFtp1xGJbOPQik='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+      ],
+      "hydrationMessages": [],
+      "answerRequests": 0,
+      "screenshot": "docs/evidence/claude-desktop.png"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "statusAvailable": true,
+      "askEnabled": true,
+      "guestOptions": [
+        "Guest Concierge"
+      ],
+      "maxPromptLength": 1600,
+      "budgetShown": true,
+      "buttonClose": "passed",
+      "escapeClose": "passed",
+      "horizontalOverflow": false,
+      "geometry": {
+        "left": 15,
+        "right": 375,
+        "top": 216.546875,
+        "bottom": 772,
+        "width": 360,
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "documentWidth": 390,
+        "dialogScrollWidth": 358,
+        "dialogClientWidth": 358
+      },
+      "pageErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-OV/l7JOaCNwErTJeHnGmUPQXMbbI2DFtp1xGJbOPQik='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+      ],
+      "hydrationMessages": [],
+      "answerRequests": 0,
+      "screenshot": "docs/evidence/claude-mobile.png"
+    }
+  ],
+  "loadedAssetScan": {
+    "loadedResponseCount": 14,
+    "byContentType": {
+      "text/html": 1,
+      "application/javascript": 12,
+      "application/json": 1
+    },
+    "credentialPatternScan": "passed",
+    "unreadableResponses": 0,
+    "answerRequests": 0,
+    "inlineScriptMetadata": [
+      {
+        "type": "application/ld+json",
+        "id": "",
+        "length": 628,
+        "eventDispatch": false,
+        "angularState": false,
+        "vercel": true,
+        "sha256": "M1bGeNcidbI/JVnkQY8fLM/PZpSQv0URyEuqSgFodtU="
+      },
+      {
+        "type": "text/javascript",
+        "id": "ng-event-dispatch-contract",
+        "length": 476,
+        "eventDispatch": true,
+        "angularState": false,
+        "vercel": false,
+        "sha256": "VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg="
+      },
+      {
+        "type": "text/javascript",
+        "id": "",
+        "length": 120,
+        "eventDispatch": true,
+        "angularState": false,
+        "vercel": false,
+        "sha256": "OV/l7JOaCNwErTJeHnGmUPQXMbbI2DFtp1xGJbOPQik="
+      },
+      {
+        "type": "application/json",
+        "id": "ng-state",
+        "length": 3775,
+        "eventDispatch": false,
+        "angularState": true,
+        "vercel": false,
+        "sha256": "/NiLrWrItfBrJXSR4etLd7/onP8sCQXgypKELoNKuso="
+      }
+    ]
+  },
+  "cspFinding": {
+    "kind": "Angular event replay inline scripts blocked",
+    "scripts": [
+      {
+        "id": "ng-event-dispatch-contract",
+        "length": 476,
+        "sha256": "VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg="
+      },
+      {
+        "id": "",
+        "length": 120,
+        "sha256": "OV/l7JOaCNwErTJeHnGmUPQXMbbI2DFtp1xGJbOPQik="
+      }
+    ],
+    "observedImpact": "No post-hydration assistant failure. Open/status/close/Escape passed on both viewports; pre-hydration event replay was not tested. No Angular hydration warnings or page exceptions observed."
+  }
+}

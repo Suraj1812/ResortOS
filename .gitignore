@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.angular/
+.nx/
+*.sqlite*
+test-results/
+playwright-report/
+.env*
+!.env.example
+.vercel/
+data/
+docs/evidence/playwright.json
+docs/evidence/project-graph.json
+docs/evidence/build.log

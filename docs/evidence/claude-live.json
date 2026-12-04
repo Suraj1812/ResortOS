@@ -1,0 +1,65 @@
+{
+  "verifiedAt": "2026-12-04T13:16:09.957Z",
+  "url": "https://resortos-omega.vercel.app",
+  "checks": {
+    "providerConfiguration": "passed",
+    "validationAndOrigin": "passed",
+    "serverRoleProtection": "passed",
+    "secureSessions": "passed",
+    "responseCacheWithoutAdditionalSpend": "passed",
+    "sharedRateLimit": "passed",
+    "fourAssistantModes": "passed",
+    "persistentBudgetSettlement": "passed",
+    "responseSecretScan": "passed"
+  },
+  "calls": [
+    {
+      "mode": "concierge",
+      "cached": false,
+      "inputTokens": 567,
+      "outputTokens": 64,
+      "costUsd": 0.000887
+    },
+    {
+      "mode": "concierge",
+      "cached": true,
+      "inputTokens": 567,
+      "outputTokens": 64,
+      "costUsd": 0.000887
+    },
+    {
+      "mode": "revenue",
+      "cached": false,
+      "inputTokens": 567,
+      "outputTokens": 156,
+      "costUsd": 0.001347
+    },
+    {
+      "mode": "operations",
+      "cached": false,
+      "inputTokens": 560,
+      "outputTokens": 222,
+      "costUsd": 0.00167
+    },
+    {
+      "mode": "auditor",
+      "cached": false,
+      "inputTokens": 567,
+      "outputTokens": 301,
+      "costUsd": 0.002072
+    }
+  ],
+  "freshGenerations": 4,
+  "testCostUsd": 0.005976,
+  "observedLedgerIncreaseUsd": 0.005976,
+  "concurrentSpendUsd": 0,
+  "budget": {
+    "spentUsd": 0.005976,
+    "reservedUsd": 0,
+    "cutoffUsd": 3.5,
+    "totalBudgetUsd": 4,
+    "safetyBufferUsd": 0.5,
+    "remainingUsd": 3.494024
+  },
+  "scope": "Four bounded fresh Claude responses and one cache hit. No real guest data. Lifetime ledger is retained without reset. Exact cutoff is checked separately using isolated Redis verification keys; provider monthly cap is configured, not exhausted."
+}

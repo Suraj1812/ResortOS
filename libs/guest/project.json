@@ -1,0 +1,7 @@
+{
+  "name": "guest",
+  "sourceRoot": "libs/guest/src",
+  "projectType": "library",
+  "tags": ["type:feature"],
+  "targets": {}
+}

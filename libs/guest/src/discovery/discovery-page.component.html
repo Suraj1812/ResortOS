@@ -1,0 +1,289 @@
+<main class="discovery-page" [class.is-home]="isHome">
+  @if (isHome) {
+    <section class="discovery-intro">
+      <div class="hero-media">
+        <img
+          class="hero-image"
+          src="/assets/hero.jpg"
+          alt="Oceanfront Hawaiian villa with infinity pool and Pacific views"
+          fetchpriority="high"
+        />
+        <span class="hero-water" aria-hidden="true"></span>
+      </div>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span class="line"><span>Private homes</span></span>
+            <span class="line"
+              ><span
+                >in
+                <em
+                  ><span class="hero-sr">Hawaiʻi</span
+                  ><span class="word-cycle" aria-hidden="true"
+                    ><span data-word="Hawaiʻi"></span><span data-word="Maui"></span
+                    ><span data-word="Kauaʻi"></span></span></em></span
+            ></span>
+          </h1>
+          <p class="lede">Hand-picked houses on Maui, Kauaʻi and the Big Island.</p>
+        </div>
+        <div class="hero-search" role="search" aria-label="Find a vacation rental">
+          <label class="search-field"
+            ><span>Where</span
+            ><select [ngModel]="island()" (ngModelChange)="island.set($event)">
+              <option value="">Any island</option>
+              <option>Maui</option>
+              <option>Kauaʻi</option>
+              <option value="Hawaiʻi">Big Island</option>
+            </select></label
+          ><label class="search-field"
+            ><span>Check in</span><input type="date" [min]="today" [(ngModel)]="start" /></label
+          ><label class="search-field"
+            ><span>Check out</span
+            ><input type="date" [min]="start || today" [(ngModel)]="end" /></label
+          ><label class="search-field"
+            ><span>Guests</span
+            ><select [ngModel]="guests()" (ngModelChange)="guests.set(+$event)">
+              <option [value]="0">Any</option>
+              @for (n of [2, 4, 6, 8, 10]; track n) {
+                <option [value]="n">{{ n }}+ guests</option>
+              }
+            </select></label
+          ><button class="hero-search-button" (click)="search()">
+            <ro-icon name="Search" [size]="20" /><span>Search</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (isHome) {
+    <section class="island-section" aria-label="Islands">
+      <div class="island-tiles">
+        @for (i of islands(); track i.name) {
+          <div class="island-tile" [style.--i]="$index" [class.selected]="island() === i.name">
+            <img [src]="i.image" alt="" loading="lazy" />
+            <button
+              class="island-main"
+              [attr.aria-pressed]="island() === i.name"
+              (click)="chooseIsland(i.name)"
+            >
+              <span class="island-copy"
+                ><strong>{{ i.label }}</strong
+                ><small
+                  >{{ i.count }} {{ i.count === 1 ? 'home' : 'homes' }} · from
+                  {{ i.from | currency: 'USD' : 'symbol' : '1.0-0' }}/night</small
+                ></span
+              >
+            </button>
+            <button
+              class="island-map"
+              [attr.aria-label]="'Show ' + i.label + ' homes on the map'"
+              [title]="'See ' + i.label + ' on the map'"
+              (click)="showIslandOnMap(i.name)"
+            >
+              <ro-icon name="MapPin" [size]="19" />
+            </button>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <section class="properties-section" id="stays">
+    <div class="section-heading" roReveal>
+      <div>
+        @if (isHome) {
+          <h2>The homes</h2>
+        } @else {
+          <h1 class="page-title">
+            {{ isSaved ? 'Saved homes' : category() === 'All stays' ? 'Collections' : category() }}
+          </h1>
+        }
+        @if (!isHome) {
+          <p class="section-count">
+            {{ filtered().length }} {{ filtered().length === 1 ? 'home' : 'homes' }}
+          </p>
+        }
+      </div>
+      <button
+        class="explore-stays"
+        [hidden]="!isHome"
+        (click)="explorationOpen.set(!explorationOpen())"
+        [attr.aria-expanded]="explorationOpen()"
+        aria-controls="stay-controls"
+      >
+        Explore all stays <ro-icon name="SlidersHorizontal" [size]="17" />
+      </button>
+    </div>
+    @if (isCollections) {
+      <div class="collection-tiles" role="group" aria-label="Choose a collection">
+        @for (c of collections(); track c.name) {
+          <button
+            class="collection-tile"
+            roReveal
+            [revealDelay]="$index * 90"
+            [class.selected]="category() === c.name"
+            [attr.aria-pressed]="category() === c.name"
+            (click)="category.set(category() === c.name ? 'All stays' : c.name)"
+          >
+            @if (c.image) {
+              <img [src]="c.image" alt="" loading="lazy" />
+            }
+            <span class="tile-label"
+              ><strong>{{ c.name }}</strong
+              ><small>{{ c.count }} {{ c.count === 1 ? 'home' : 'homes' }}</small></span
+            >
+          </button>
+        }
+      </div>
+    }
+    <div class="filter-toolbar" id="stay-controls" [hidden]="!explorationOpen() || isSaved">
+      <div class="filter-tabs" [hidden]="isCollections">
+        @for (tab of tabs; track tab.name) {
+          <button [class.selected]="category() === tab.name" (click)="category.set(tab.name)">
+            <ro-icon [name]="tab.icon" [size]="17" />{{ tab.name }}
+          </button>
+        }
+      </div>
+      <div class="view-actions">
+        <button class="filter-button" (click)="filtersOpen.set(true)">
+          <ro-icon name="SlidersHorizontal" [size]="17" />Filters
+          @if (maxPrice() < 2000) {
+            <span class="filter-dot"></span>
+          }
+        </button>
+        <div class="view-toggle">
+          <button [class.active]="!mapView()" aria-label="Grid view" (click)="mapView.set(false)">
+            <ro-icon name="Grid2X2" [size]="17" /></button
+          ><button [class.active]="mapView()" aria-label="Map view" (click)="showMap()">
+            <ro-icon name="Map" [size]="17" />
+          </button>
+        </div>
+      </div>
+    </div>
+    @if (searchMessage()) {
+      <div class="search-result" role="status">
+        {{ searchMessage() }}<button (click)="reset()">Clear search</button>
+      </div>
+    }
+    @if (mapView()) {
+      <div class="map-layout">
+        <ro-property-map [properties]="filtered()" />
+        <div class="map-list">
+          @for (p of filtered(); track p.id) {
+            <a [routerLink]="['/property', p.id]"
+              ><img [src]="p.image" [alt]="p.name" /><span
+                ><strong>{{ p.name }}</strong
+                ><small>{{ p.location }}</small
+                >{{ p.price | currency: 'USD' : 'symbol' : '1.0-0' }} / night</span
+              ></a
+            >
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="property-grid" id="stay-results">
+        @for (p of filtered(); track p.id) {
+          <ro-property-card roReveal [revealDelay]="($index % 3) * 110" [property]="p" />
+        } @empty {
+          <div class="empty-state">
+            <ro-icon name="Heart" [size]="32" />
+            <h3>{{ isSaved ? 'No saved homes yet' : 'No homes found' }}</h3>
+            <p>
+              {{
+                isSaved
+                  ? 'Save a home using its heart icon.'
+                  : 'Try another destination or change your filters.'
+              }}
+            </p>
+            <button class="primary" (click)="reset()">
+              {{ isSaved ? 'Browse homes' : 'Show all homes' }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  @if (isHome) {
+    <section class="mood-section" aria-labelledby="mood-title">
+      <div class="mood-heading" roReveal>
+        <h2 id="mood-title">Browse by mood</h2>
+        <p>Pick a feeling and we'll show the homes that fit it.</p>
+      </div>
+      <div class="mood-tiles">
+        @for (c of collections(); track c.name) {
+          <button
+            class="mood-tile"
+            roReveal
+            [revealDelay]="$index * 90"
+            (click)="chooseMood(c.name)"
+          >
+            @if (c.image) {
+              <img [src]="c.image" alt="" loading="lazy" />
+            }
+            <span class="mood-copy"
+              ><small>{{ moodNotes[c.name] }}</small
+              ><strong>{{ c.name }}</strong
+              ><span class="mood-count"
+                >{{ c.count }} {{ c.count === 1 ? 'home' : 'homes' }}</span
+              ></span
+            >
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="map-banner" aria-labelledby="map-banner-title" roReveal>
+      <div class="map-banner-copy">
+        <h2 id="map-banner-title">
+          See all {{ store.properties().length }} homes <em>on the map</em>
+        </h2>
+        <p>Maui, Kauaʻi and the Big Island, so you know where you'd wake up.</p>
+        <button class="map-banner-button" (click)="openMap()">
+          Open the map <ro-icon name="ArrowRight" [size]="18" />
+        </button>
+      </div>
+      <div class="map-banner-map" inert aria-hidden="true">
+        @defer (on viewport) {
+          <ro-property-map [properties]="store.properties()" [fit]="true" />
+        } @placeholder {
+          <div class="map-banner-placeholder"></div>
+        }
+        <small class="map-banner-credit">© OpenStreetMap contributors · © CARTO</small>
+      </div>
+    </section>
+  }
+</main>
+@if (filtersOpen()) {
+  <ro-dialog label="Filter homes" (dismiss)="filtersOpen.set(false)">
+    <section class="modal" (click)="$event.stopPropagation()">
+      <button class="close" (click)="filtersOpen.set(false)" aria-label="Close filters">
+        <ro-icon name="X" />
+      </button>
+      <h2>Filters</h2>
+      <label class="form-field"
+        >Maximum nightly rate: {{ maxPrice() | currency: 'USD' : 'symbol' : '1.0-0'
+        }}<input
+          type="range"
+          min="400"
+          max="2000"
+          step="50"
+          [ngModel]="maxPrice()"
+          (ngModelChange)="maxPrice.set(+$event)" /></label
+      ><label class="form-field"
+        >Bedrooms<select [ngModel]="bedrooms()" (ngModelChange)="bedrooms.set(+$event)">
+          <option [value]="0">Any bedrooms</option>
+          <option [value]="3">3 or more</option>
+          <option [value]="4">4 or more</option>
+          <option [value]="5">5 or more</option>
+        </select></label
+      ><label class="checkbox"
+        ><input type="checkbox" [ngModel]="pool()" (ngModelChange)="pool.set($event)" />Private
+        pool</label
+      ><button class="primary full" (click)="filtersOpen.set(false)">
+        Show {{ filtered().length }} homes</button
+      ><button class="text-link" (click)="reset()">Reset filters</button>
+    </section>
+  </ro-dialog>
+}

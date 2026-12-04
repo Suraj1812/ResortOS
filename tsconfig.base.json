@@ -1,0 +1,42 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": ".",
+    "outDir": "./dist/out-tsc",
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "sourceMap": true,
+    "declaration": false,
+    "experimentalDecorators": true,
+    "moduleResolution": "bundler",
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "lib": ["ES2022", "dom"],
+    "paths": {
+      "@resortos/domain": ["libs/domain/src/index.ts"],
+      "@resortos/data-access": ["libs/data-access/src/index.ts"],
+      "@resortos/ui": ["libs/ui/src/index.ts"],
+      "@resortos/guest/discover": ["libs/guest/src/discovery/discovery-page.component.ts"],
+      "@resortos/guest/detail": ["libs/guest/src/property/property-page.component.ts"],
+      "@resortos/owner": ["libs/owner/src/dashboard/owner-dashboard.component.ts"],
+      "@resortos/admin": ["libs/admin/src/operations/admin-console.component.ts"],
+      "@resortos/lab": ["libs/lab/src/engineering/engineering-lab.component.ts"],
+      "@resortos/assistant": ["libs/assistant/src/assistant.component.ts"],
+      "@resortos/immersive": ["libs/immersive/src/photo-stage.ts"],
+      "#domain": ["libs/domain/src/index.ts"]
+    },
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true
+  },
+  "angularCompilerOptions": {
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  }
+}

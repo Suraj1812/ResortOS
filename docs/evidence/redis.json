@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-12-04T13:12:40.212Z",
+  "source": "live Upstash Redis",
+  "ping": "PONG",
+  "atomicBudgetCutoff": "passed",
+  "concurrentReservationRace": "passed",
+  "idempotentSettlement": "passed",
+  "budgetScriptHasNoExpiry": "passed",
+  "overlappingBookings": "passed",
+  "adjacentBookings": "passed",
+  "responseCacheRoundTrip": "passed",
+  "scope": "Isolated verification keys only. The lifetime application ledger is never modified or reset."
+}

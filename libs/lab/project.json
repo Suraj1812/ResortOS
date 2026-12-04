@@ -1,0 +1,7 @@
+{
+  "name": "lab",
+  "sourceRoot": "libs/lab/src",
+  "projectType": "library",
+  "tags": ["type:feature"],
+  "targets": {}
+}

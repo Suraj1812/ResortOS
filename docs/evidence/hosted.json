@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-04T13:15:00.165Z",
+  "url": "https://resortos-omega.vercel.app",
+  "checks": {
+    "homeStatus": 200,
+    "homeSsr": "passed",
+    "crawlerSsr": "passed",
+    "propertySchema": "passed",
+    "redisApi": "passed",
+    "claudeAvailable": true,
+    "claudeCalls": 0,
+    "privateApiProtection": "passed",
+    "privilegeEscalationBlocked": "passed",
+    "secureSession": "passed",
+    "bookingPersistenceAndRedaction": "passed",
+    "bookingConflict": "passed",
+    "securityHeaders": "passed",
+    "responseSecretScan": "passed"
+  },
+  "fixture": "An isolated fictitious booking is removed after verification. No Claude calls are made."
+}

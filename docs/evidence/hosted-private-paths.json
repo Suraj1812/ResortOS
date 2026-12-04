@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-04T13:15:56.992Z",
+  "url": "https://resortos-omega.vercel.app",
+  "privatePaths": [
+    {
+      "path": "/.env.local",
+      "status": 404
+    },
+    {
+      "path": "/.env",
+      "status": 404
+    },
+    {
+      "path": "/apps/api/ai/assistant.service.ts",
+      "status": 404
+    },
+    {
+      "path": "/dist/api/index.mjs",
+      "status": 404
+    }
+  ],
+  "credentialExposure": "not detected"
+}

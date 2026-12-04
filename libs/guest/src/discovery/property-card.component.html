@@ -1,0 +1,35 @@
+@if (property(); as p) {
+  <article class="property-card">
+    <a class="card-photo" [routerLink]="['/property', p.id]" tabindex="-1" aria-hidden="true"
+      ><img [src]="p.image" [alt]="p.name + ' in ' + p.location" loading="lazy" /><span
+        class="card-place"
+        ><ro-icon name="MapPin" [size]="14" />{{ p.location }}</span
+      ><span class="card-view">View home <ro-icon name="ArrowUpRight" [size]="16" /></span></a
+    ><button
+      class="favorite-button"
+      [class.is-saved]="store.favorites().includes(p.id)"
+      (click)="store.toggleFavorite(p.id)"
+      [attr.aria-label]="'Save ' + p.name"
+      [attr.aria-pressed]="store.favorites().includes(p.id)"
+    >
+      <ro-icon name="Heart" [size]="18" />
+    </button>
+    <div class="card-body">
+      <h3>
+        <a [routerLink]="['/property', p.id]">{{ p.name }}</a>
+      </h3>
+      <p class="card-note">{{ p.description }}</p>
+      <div class="card-bottom">
+        <ul class="property-specs" aria-label="Home details">
+          <li><ro-icon name="BedDouble" [size]="16" />{{ p.bedrooms }} beds</li>
+          <li><ro-icon name="Bath" [size]="16" />{{ p.bathrooms }} baths</li>
+          <li><ro-icon name="Users" [size]="16" />{{ p.guests }} guests</li>
+        </ul>
+        <span class="card-price"
+          ><strong>{{ p.price | currency: 'USD' : 'symbol' : '1.0-0' }}</strong
+          ><small> / night</small></span
+        >
+      </div>
+    </div>
+  </article>
+}

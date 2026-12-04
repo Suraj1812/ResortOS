@@ -1,0 +1,7 @@
+{
+  "name": "immersive",
+  "sourceRoot": "libs/immersive/src",
+  "projectType": "library",
+  "tags": ["type:ui"],
+  "targets": {}
+}

@@ -1,0 +1,250 @@
+/* Home page extras: mood tiles and map teaser. */
+
+/* Browse by mood */
+.mood-section {
+  padding: var(--section-y) var(--edge) 0;
+}
+.mood-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.mood-heading h2 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.2vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.mood-heading p {
+  color: #4a5b60;
+  font-size: 16px;
+}
+.mood-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
+  margin-top: var(--heading-gap);
+}
+.mood-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--sand);
+  color: #fff;
+  text-align: left;
+  isolation: isolate;
+}
+.mood-tile img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease-out);
+}
+.mood-tile::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, #0b2d3600 40%, #0b2d36b3 100%);
+}
+.mood-tile:hover img {
+  transform: scale(1.06);
+}
+.mood-copy {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  left: 22px;
+  display: grid;
+  gap: 4px;
+}
+.mood-copy small {
+  color: #ffffffd9;
+  font-size: 14px;
+}
+.mood-copy strong {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.4vw, 38px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.mood-count {
+  justify-self: start;
+  margin-top: 8px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #ffffff2b;
+  font-size: 12px;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+/* Map banner: copy on the left, the live map of every home on the right */
+.map-banner {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  margin: var(--section-y) var(--edge);
+  padding: clamp(12px, 1.2vw, 16px);
+  padding-left: clamp(24px, 3vw, 48px);
+  border-radius: 28px;
+  background: var(--sand);
+}
+.map-banner-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 0;
+}
+.map-banner-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.8vw, 44px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.map-banner-copy h2 em {
+  color: var(--clay);
+}
+.map-banner-copy p {
+  max-width: 36ch;
+  color: #4a5b60;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.map-banner-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 14px 22px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: #f5f1ea;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.map-banner-button ro-icon {
+  transition: transform 0.35s var(--ease-out);
+}
+.map-banner-button:hover {
+  border-color: var(--clay);
+  background: var(--clay);
+}
+.map-banner-button:hover ro-icon {
+  transform: translateX(4px);
+}
+.map-banner-map {
+  position: relative;
+  height: clamp(240px, 20vw, 290px);
+  overflow: hidden;
+  border-radius: 18px;
+  isolation: isolate;
+  /* keeps the WebGL map canvas inside the rounded corners */
+  transform: translateZ(0);
+  background: #cfe3e6;
+  pointer-events: none;
+}
+.map-banner-map ro-property-map {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+}
+.map-banner .map-banner-map .property-map {
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+}
+.map-banner-credit {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 8px;
+  color: #3d4f55;
+  font-size: 10px;
+}
+.map-banner .map-price {
+  color: var(--ink);
+}
+.map-banner-placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #cfe3e6 40%, #dfecee 50%, #cfe3e6 60%) 0 0 / 220% 100%;
+  animation: photo-shimmer 1.6s linear infinite;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .mood-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mood-tile {
+    aspect-ratio: 4 / 3;
+  }
+  .map-banner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(12px, 1.6vw, 16px);
+  }
+  .map-banner-copy {
+    padding: 12px 12px 4px;
+  }
+}
+
+/* Phone: mood tiles become a swipeable row */
+@media (max-width: 760px) {
+  .mood-heading p {
+    font-size: 15px;
+  }
+  .mood-tiles {
+    grid-auto-columns: min(68%, 260px);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    margin-right: calc(-1 * var(--edge));
+    margin-left: calc(-1 * var(--edge));
+    padding: 0 var(--edge) 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding: 0 var(--edge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .mood-tile {
+    aspect-ratio: 3 / 4;
+    scroll-snap-align: start;
+  }
+  .map-banner {
+    border-radius: 24px;
+  }
+  .map-banner-map {
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mood-tile:hover img {
+    transform: none;
+  }
+  .map-banner-button,
+  .map-banner-button ro-icon {
+    transition: none;
+  }
+  .map-banner-placeholder {
+    animation: none;
+  }
+}

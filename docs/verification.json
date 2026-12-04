@@ -1,0 +1,95 @@
+{
+  "verifiedAt": "2026-12-04T12:22:51.836354+00:00",
+  "environment": {
+    "node": "22.23.5",
+    "browser": "Chromium 159",
+    "platform": "macOS arm64"
+  },
+  "checks": {
+    "productionSsrBuild": "passed",
+    "strictBackendTypes": "passed",
+    "eslintWithNxBoundaries": "passed",
+    "prettier": "passed",
+    "domainAndApiTests": {
+      "passed": 14,
+      "failed": 0
+    },
+    "playwright": {
+      "passed": 12,
+      "failed": 0
+    },
+    "automatedWcagAA": {
+      "pages": ["/", "/property/kapalua-ocean-house", "/owner", "/admin", "/lab"],
+      "violations": 0
+    },
+    "ssr": [
+      "human and GPTBot meaningful content",
+      "hydration markers",
+      "no NG05xx errors",
+      "real iframe comparison",
+      "private no-store HTML",
+      "unauthorized private API rejected"
+    ],
+    "structuredData": "VacationRental, Accommodation, BreadcrumbList and Offer structurally checked; no rich-result certification",
+    "productionDependencyAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "credentialScan": "configured secrets absent from source, browser bundles, and complete Git history",
+    "webGl": "Three.js canvas created and rendered in Chromium",
+    "map": "MapLibre canvas and marker filtering verified",
+    "cleanCiModeBrowserStartup": "passed locally with Playwright-managed services",
+    "workspaceTypes": "passed",
+    "redisIntegration": {
+      "verifiedAt": "2026-12-04T12:16:25.772Z",
+      "source": "live Upstash Redis",
+      "ping": "PONG",
+      "atomicBudgetCutoff": "passed",
+      "concurrentReservationRace": "passed",
+      "idempotentSettlement": "passed",
+      "budgetScriptHasNoExpiry": "passed",
+      "overlappingBookings": "passed",
+      "adjacentBookings": "passed",
+      "responseCacheRoundTrip": "passed",
+      "scope": "Isolated verification keys only. The lifetime application ledger is never modified or reset."
+    }
+  },
+  "initialBrowserBundle": {
+    "rawKb": 662.19,
+    "estimatedTransferKb": 156.22
+  },
+  "performance": {
+    "measuredAt": "2026-12-04T12:19:43.926Z",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+    "datasetRows": 50000,
+    "baselineDOMRows": 50000,
+    "windowedDOMRows": 40,
+    "baselineDOMMs": 292.1,
+    "windowedDOMMs": 0.5,
+    "filterMs": 1.5,
+    "matchingRows": 6250,
+    "scope": "DOM construction + forced layout, one sample; not a production SLA"
+  },
+  "claudeBudget": {
+    "totalUsd": 4,
+    "lifetimeCutoffUsd": 3.5,
+    "safetyBufferUsd": 0.5,
+    "ledgerExpires": false,
+    "credentialRotationResetsLedger": false,
+    "automaticRetries": 0,
+    "inputTokenLimit": 3000,
+    "outputTokenLimit": 512,
+    "providerCallsMade": 0
+  },
+  "unverified": [
+    "Live Claude responses: credential intentionally deferred by user",
+    "Latest hosted runtime fixes awaiting deployment verification"
+  ],
+  "warnings": [
+    "Lazy MapLibre CommonJS optimization warning",
+    "Node SQLite remains experimental and local only"
+  ]
+}

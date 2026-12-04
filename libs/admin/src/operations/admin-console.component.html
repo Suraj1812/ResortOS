@@ -1,0 +1,152 @@
+<main class="workspace">
+  <aside class="workspace-sidebar" aria-label="Admin sections">
+    <span class="workspace-title">Admin</span>
+    @for (t of tabs; track t.name) {
+      <button
+        [class.selected]="tab() === t.name"
+        [attr.aria-current]="tab() === t.name ? 'page' : null"
+        (click)="tab.set(t.name)"
+      >
+        <ro-icon [name]="t.icon" [size]="18" />{{ t.name }}
+      </button>
+    }
+    <div class="sidebar-bottom">
+      <a routerLink="/lab">Engineering Lab <ro-icon name="ArrowUpRight" [size]="15" /></a>
+    </div>
+  </aside>
+  <section class="workspace-main">
+    <div class="workspace-heading">
+      <h1>{{ tab() }}</h1>
+      @if (store.role() === 'admin' && tab() === 'Reservations' && all().length) {
+        <button class="outline" (click)="exportData()">
+          <ro-icon name="Download" [size]="16" />Export CSV
+        </button>
+      }
+    </div>
+    @if (store.role() !== 'admin') {
+      <div class="access-panel" roReveal="zoom">
+        <ro-icon name="ShieldCheck" [size]="30" />
+        <h2>Admin sign in</h2>
+        <label class="form-field"
+          ><span>Admin access code</span
+          ><input type="password" [(ngModel)]="accessCode" autocomplete="off"
+        /></label>
+        <button class="primary" (click)="login()">Enter admin console</button>
+      </div>
+    } @else {
+      @if (tab() === 'Reservations') {
+        @if (state() === 'error') {
+          <div class="workspace-status" role="alert">
+            Reservations couldn’t be loaded.
+            <button class="text-link" (click)="load()">Try again</button>
+          </div>
+        } @else if (state() !== 'ready') {
+          <div class="skeleton-dashboard" role="status" aria-label="Loading reservations">
+            <div class="stat-grid">
+              @for (i of [0, 1, 2, 3]; track i) {
+                <div class="skeleton skeleton-stat"></div>
+              }
+            </div>
+            <div class="skeleton skeleton-panel"></div>
+          </div>
+        } @else {
+          <div class="stat-grid three">
+            <div class="stat" roReveal [revealDelay]="0">
+              <span>Reservations</span><strong>{{ all().length }}</strong>
+            </div>
+            <div class="stat" roReveal [revealDelay]="90">
+              <span>Upcoming & current</span><strong>{{ upcoming() }}</strong>
+            </div>
+            <div class="stat" roReveal [revealDelay]="180">
+              <span>Booked revenue</span
+              ><strong>{{ revenue() | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+            </div>
+          </div>
+          @if (!all().length) {
+            <div class="empty-panel">
+              <h2>No reservations yet</h2>
+              <p>Bookings made on the site appear here.</p>
+            </div>
+          } @else {
+            <section class="panel" roReveal>
+              <div class="grid-toolbar">
+                <span class="search-input"
+                  ><ro-icon name="Search" [size]="18" /><input
+                    aria-label="Search reservations"
+                    placeholder="Search by reservation or home"
+                    (input)="search.next($any($event.target).value)" /></span
+                ><select
+                  aria-label="Reservation status"
+                  [ngModel]="status()"
+                  (ngModelChange)="status.set($event)"
+                >
+                  <option value="">All statuses</option>
+                  <option>Upcoming</option>
+                  <option>In stay</option>
+                  <option>Completed</option>
+                </select>
+              </div>
+              <ag-grid-angular
+                class="reservations-grid"
+                [theme]="theme"
+                [rowData]="rows()"
+                [columnDefs]="columns"
+                [defaultColDef]="defaultCol"
+                [pagination]="true"
+                [paginationPageSize]="50"
+                [paginationPageSizeSelector]="[25, 50, 100]"
+                [getRowId]="getRowId"
+                (gridReady)="onReady($event)"
+              />
+            </section>
+          }
+        }
+      }
+      @if (tab() === 'Homes') {
+        <div class="owner-property-grid">
+          @for (p of store.properties(); track p.id) {
+            <article class="panel" roReveal>
+              <img [src]="p.image" [alt]="p.name" loading="lazy" />
+              <div>
+                <h3>{{ p.name }}</h3>
+                <p>
+                  {{ p.location }} · {{ p.guests }} guests ·
+                  {{ p.price | currency: 'USD' : 'symbol' : '1.0-0' }} / night
+                </p>
+                <a class="text-link" [routerLink]="['/property', p.id]"
+                  >View listing <ro-icon name="ArrowUpRight" [size]="16"
+                /></a>
+              </div>
+            </article>
+          }
+        </div>
+      }
+      @if (tab() === 'Access') {
+        <section class="panel padded">
+          <dl class="permissions-list">
+            <div>
+              <dt>Guest</dt>
+              <dd>Browse homes and book stays.</dd>
+            </div>
+            <div>
+              <dt>Owner</dt>
+              <dd>Reservations and revenue reports.</dd>
+            </div>
+            <div>
+              <dt>Admin</dt>
+              <dd>All reservations, exports and diagnostics.</dd>
+            </div>
+          </dl>
+          <button class="outline" (click)="logout()">Sign out</button>
+        </section>
+      }
+      @if (tab() === 'Diagnostics') {
+        <section class="panel padded">
+          <h2>System health</h2>
+          <button class="primary" (click)="checkHealth()">Check API health</button>
+          <pre>{{ health() }}</pre>
+        </section>
+      }
+    }
+  </section>
+</main>

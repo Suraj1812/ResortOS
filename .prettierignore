@@ -1,0 +1,7 @@
+node_modules
+dist
+.angular
+.nx
+pnpm-lock.yaml
+docs/evidence
+public/assets

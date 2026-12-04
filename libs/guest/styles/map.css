@@ -1,0 +1,58 @@
+@import 'maplibre-gl/dist/maplibre-gl.css';
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  margin-top: 25px;
+  height: 600px;
+}
+.property-map {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.map-list {
+  overflow: auto;
+}
+.map-list > a {
+  display: flex;
+  gap: 15px;
+  padding: 15px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.map-list img {
+  width: 100px;
+  height: 85px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.map-list strong {
+  display: block;
+  font-size: 14px;
+}
+.map-list small {
+  display: block;
+  margin: 7px 0;
+  color: var(--muted);
+}
+.map-price {
+  display: block;
+  background: white;
+  padding: 7px 12px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px #0003;
+  font-weight: 600;
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .map-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .property-map {
+    height: 400px;
+  }
+  .map-list {
+    max-height: 350px;
+  }
+}
